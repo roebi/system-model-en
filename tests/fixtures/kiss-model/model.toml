@@ -1,0 +1,44 @@
+schema_version = 1
+system = "kiss"
+
+[main_repo]
+url = "https://git.example.org/kiss/kiss-main.git"
+production = "main"
+candidate = "feature/candidate-*"
+
+[[system_part]]
+name = "kiss-lib"
+type = "library"
+origin = "own"
+repo = "https://git.example.org/kiss/kiss-lib.git"
+update_bot = "renovate"
+provides = ["file"]
+consumes = []
+configuration = ["config/kiss-lib.properties"]
+
+[[system_part]]
+name = "kiss-vendor"
+type = "application"
+origin = "third-party"
+provides = ["openapi"]
+consumes = [{ part = "kiss-lib", kind = "file" }]
+
+[[system_part]]
+name = "kiss-app-a"
+type = "application"
+origin = "own"
+repo = "https://git.example.org/kiss/kiss-app-a.git"
+update_bot = "dependabot"
+provides = ["openapi"]
+consumes = [
+  { part = "kiss-vendor", kind = "openapi" },
+  { part = "kiss-lib", kind = "file" },
+]
+
+[[system_part]]
+name = "kiss-app-b"
+type = "application"
+origin = "own"
+repo = "https://git.example.org/kiss/kiss-app-b.git"
+provides = ["gui"]
+consumes = [{ part = "kiss-app-a", kind = "openapi" }]
