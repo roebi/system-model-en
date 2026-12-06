@@ -4,10 +4,11 @@
 system-model-en
 
 ## Status
-Delivery 6 (handover/v6) = product version 1.0.3 (tag v1.0.3). 1.0.1 was the
-code and security review (all findings fixed), 1.0.2 added Gradle discovery for
-both styles, 1.0.3 adds the licenses (code MIT, skill text CC BY-NC-SA 4.0),
-see CHANGELOG.md. All gates are green:
+Delivery 7 (handover/v7). Product version 1.0.3 is published on GitHub as
+release v1.0.3; the tag v1.0.3 is on commit 31bc78b (the Podman handover
+commit). 1.0.1 was the code and security review (all findings fixed), 1.0.2
+added Gradle discovery for both styles, 1.0.3 adds the licenses (code MIT,
+skill text CC BY-NC-SA 4.0), see CHANGELOG.md. All gates are green:
 scaffold check with ShellCheck, ruff, bandit, pytest tests. The skill passes
 the agentskills.io reference validator (skills-ref).
 
@@ -40,8 +41,8 @@ the agentskills.io reference validator (skills-ref).
 ## Next steps
 - Run Trivy or Grype on localhost/system-model-en:dev
 - Run semgrep locally
-- Push to GitHub: git push origin main, then git push origin 'refs/tags/handover/*'
-  and git push origin 'refs/tags/v*' (never --tags)
+- Only v1.0.3 is on GitHub. The tags handover/v1 to v7 and v1.0.0 to v1.0.2
+  are local only. GitHub Desktop does not push tags made on the command line.
 - First real use: new empty repo <systemname>-model, install the skill, run
   Discover mode on the sibling repos, then Enter mode for third-party parts
 - Report problems from the first real use, then plan version 2
