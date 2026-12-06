@@ -1,6 +1,6 @@
 # system-model-en - Requirements baseline
 
-Status: approved (questions Q20 to Q23). Language: English.
+Status: approved (questions Q20 to Q23, extended by Q27). Language: English.
 Terms follow the naming rule R-NAME-001.
 
 ## Purpose
@@ -35,7 +35,7 @@ products. Every System-Part has versions.
 
 - R-MODEL-001: A System-Part is identified by its business key, which is its application name. It has a System-Part-Type and a System-Part-Origin. Each own System-Part has one git repo of its own, and one repo is one System-Part. For third-party System-Parts the repo is optional. No numeric ids. The version in use is not stored in the model.
 - R-MODEL-002: A System-Part declares what it provides (Interface-Kinds) and what it consumes (provider business key plus Interface-Kind). Dependencies are derived by matching and never stored, so dependsOn and dependencyOf are derived views. A consumes entry that no provider satisfies makes the model invalid.
-- R-MODEL-003: The model is one TOML file in the Model-Repo, validated against a schema.
+- R-MODEL-003: The model is one TOML file in the Model-Repo. A JSON Schema validates the structure (required fields, allowed values for System-Part-Type, System-Part-Origin and Interface-Kind, the business key pattern). Python rules validate the rest: business keys are unique, each own System-Part has a repo, one repo is one own System-Part, there is at most one Interface per Interface-Kind (R-MODEL-010), and every consumes entry is satisfied by a provider (R-MODEL-002).
 - R-MODEL-004: A System-Part may declare the update bot it uses (e.g. renovate, dependabot). This is informational only.
 - R-MODEL-006: A business key does not change by editing the file. Renaming is one explicit operation that updates every reference to it, or fails.
 - R-MODEL-007: The model names the Main-Repo of the system.
@@ -60,6 +60,23 @@ R-MODEL-005 is retired (merged into R-MODEL-001). Ids are not reused.
 - R-IMPACT-003: A combination is expressed as a feature branch of the Main-Repo with the candidate versions. Merging it into main makes them productive.
 - R-IMPACT-004: For a consumer of a System-Part whose System-Part-Type is library, the output states that the consumer must be rebuilt and retested. For other consumers, it must be retested.
 
+- R-IMPACT-005: A candidate is given as `NAME` or `NAME=VERSION`. The version label is echoed in the output but not compared, because the model holds no versions.
+- R-IMPACT-006: One candidate gives one combination. Two candidates give three combinations: first only, second only, both. The branch name of a combination comes from the candidate pattern of the Main-Repo, with `*` replaced by the candidate names. A pattern without `*` is extended by the candidate names.
+- R-IMPACT-007: Only direct consumers are listed. Transitive impact is deferred.
+
+### CLI
+
+- R-CLI-001: The commands are `system-name`, `init`, `list-repos`, `add-part`, `validate`, `deps`, `rename` and `impact`. Output is JSON on stdout. Exit code 0 means ok, 1 means a negative result (for example an invalid model), 2 means a usage error.
+- R-CLI-002: The model file is `model.toml` in the root of the Model-Repo. The CLI writes it in a fixed, deterministic format, so comments are not preserved.
+- R-CLI-003: `add-part` checks only the rules that concern the part itself. Unresolved consumes entries are reported by `validate`, so third-party System-Parts can be entered last.
+- R-CLI-004: `init` creates `model.toml` in an empty Model-Repo. It takes the system name from the directory name and the Main-Repo URL as an argument. Production defaults to `main` and the candidate pattern to `feature/candidate-*`.
+- R-CLI-005: `list-repos` lists the sibling git repos of a parent directory, with directory name and origin URL. It is the helper for Discover mode.
+
+### Skill and release
+
+- R-SKILL-001: The skill folder `skills/system-model-en/` is self-contained: `SKILL.md` plus `scripts/` with the CLI, the core and the schema. It follows the agentskills.io specification. The CLI runs with `uv run --with jsonschema python scripts/system_model_cli.py ...`.
+- R-REL-001: The repo has a `CHANGELOG.md`. The product release tag is `v1.0.0` and the delivery tag is `handover/v2`.
+
 ### Non-goals
 
 - N-001: Feature changes to a System-Part are not covered by the model baseline.
@@ -71,6 +88,7 @@ R-MODEL-005 is retired (merged into R-MODEL-001). Ids are not reused.
 - Modeling the platform a System-Part runs on.
 - The requirements group R-PART: test routine and build/test/publish routine per System-Part.
 - An optional CycloneDX export of the dependency graph.
+- Transitive impact of a candidate version (R-IMPACT-007).
 
 ## Decisions and rationale
 
@@ -80,3 +98,6 @@ R-MODEL-005 is retired (merged into R-MODEL-001). Ids are not reused.
 - D-04 Dependencies are derived by matching provides and consumes, so one fact is never stored twice.
 - D-05 The first test case is a synthetic KISS system: 1 library, 2 applications, 1 third-party product. The real system comes later.
 - D-06 Versions and System-Part-Configurations live in the Main-Repo. The Model-Repo holds structure and pointers only.
+- D-07 Validation: JSON Schema for the structure, Python rules for everything a schema cannot express (Q26).
+- D-08 Version numbering: the product is version 1.0.0 (tag `v1.0.0`). Deliveries are counted separately by `handover/vN`.
+- D-09 A library provides the Interface-Kind `file`, which is its artifact.
