@@ -3,6 +3,13 @@
 All notable changes per product version. Deliveries are tracked separately by
 the git tags `handover/vN`.
 
+## [Unreleased]
+
+### Security
+- Container image: Debian security upgrades are applied at build time (Trivy
+  Critical). pip is removed from the image and uv 0.13.13 is copied from the
+  official uv image (Trivy High findings in the bundled pip 25.0.1).
+
 ## [1.0.3] - 2026-12-06
 
 ### Added
