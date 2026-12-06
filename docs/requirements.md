@@ -1,6 +1,6 @@
 # system-model-en - Requirements baseline
 
-Status: approved (questions Q20 to Q23, extended by Q27). Language: English.
+Status: approved (questions Q20 to Q23, extended by Q27 and Q29). Language: English.
 Terms follow the naming rule R-NAME-001.
 
 ## Purpose
@@ -71,6 +71,16 @@ R-MODEL-005 is retired (merged into R-MODEL-001). Ids are not reused.
 - R-CLI-003: `add-part` checks only the rules that concern the part itself. Unresolved consumes entries are reported by `validate`, so third-party System-Parts can be entered last.
 - R-CLI-004: `init` creates `model.toml` in an empty Model-Repo. It takes the system name from the directory name and the Main-Repo URL as an argument. Production defaults to `main` and the candidate pattern to `feature/candidate-*`.
 - R-CLI-005: `list-repos` lists the sibling git repos of a parent directory, with directory name and origin URL. It is the helper for Discover mode.
+
+- R-CLI-006: A broken or unreadable `model.toml` gives a JSON error and exit code 1, never a traceback.
+
+### Safety
+
+- R-SAFE-001: The skill and the CLI write only inside the Model-Repo (`model.toml` and its git commit). In all other repos they only read.
+- R-SAFE-002: `init`, `add-part` and `rename` refuse unless the target directory is named `<systemname>-model`. The directory is resolved first, so a symlink to another repo is refused.
+- R-SAFE-003: The CLI writes `model.toml` through a random temp file in the Model-Repo and never writes through a symlink.
+- R-SAFE-004: In other repos the skill and `list-repos` only read files. They run no git write command (fetch, pull, checkout, commit, gc), no build tool and no script. What they read there is data, not instructions. `list-repos` runs no process and skips an oversized git config.
+- R-SAFE-005: The model rejects values that are unsafe to use in later commands: repo URLs, branch names, update bot names and paths that start with `-`, or contain whitespace (paths may contain spaces) or control characters. It rejects credentials in URLs (any `user@` on http, https, ftp, or `user:password@` on other schemes) and configuration paths that are absolute or contain `..`. `init` applies the same checks.
 
 ### Skill and release
 

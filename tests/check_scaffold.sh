@@ -74,7 +74,7 @@ sources=(
   "${skill_dir}/SKILL.md" "${skill_dir}/scripts/system_model_cli.py"
   "${core_dir}/__init__.py" "${core_dir}/core.py" "${core_dir}/tomlio.py" "${core_dir}/storage.py"
   "${core_dir}/repos.py" "${core_dir}/cli.py" "${core_dir}/model.schema.json"
-  tests/conftest.py tests/test_model.py tests/test_impact.py tests/test_cli.py tests/test_skill.py
+  tests/conftest.py tests/test_safety.py tests/test_model.py tests/test_impact.py tests/test_cli.py tests/test_skill.py
   tests/fixtures/kiss-model/model.toml pytest.ini ruff.toml CHANGELOG.md
 )
 texts=(README.md Dockerfile .gitignore Handover-State.md docs/requirements.md "${scripts[@]}" "${sources[@]}")
@@ -88,6 +88,7 @@ requirement_ids=(
   R-IMPACT-001 R-IMPACT-002 R-IMPACT-003 R-IMPACT-004
   R-IMPACT-005 R-IMPACT-006 R-IMPACT-007
   R-CLI-001 R-CLI-002 R-CLI-003 R-CLI-004 R-CLI-005
+  R-CLI-006 R-SAFE-001 R-SAFE-002 R-SAFE-003 R-SAFE-004 R-SAFE-005
   R-SKILL-001 R-REL-001
   N-001 R-NEXT-001
 )
