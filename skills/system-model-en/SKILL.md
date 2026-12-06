@@ -103,7 +103,7 @@ draft.
 2. Run `CLI list-repos --parent <parent directory>`. Ignore the Model-Repo itself.
    Ask the user which of the listed repos are System-Parts.
 3. For each chosen repo, read the build files and docs. Look at `pom.xml`,
-   `build.sbt`, `build.gradle` (artifact name, dependencies), README files, and
+   `build.sbt`, the Gradle files (see "Gradle repos" below), README files, and
    OpenAPI files. Decide:
    - business key: the application name or its main artifact name,
    - System-Part-Type: library, application or service,
@@ -116,6 +116,29 @@ draft.
    provides, consumes. Mark every guess as a guess.
 5. Write only after the user confirms it. The user may correct rows first.
    Then run one `add-part` per System-Part.
+
+### Gradle repos
+
+Read these files in each Gradle repo: `build.gradle` and `settings.gradle` (also
+the `.kts` variants), `gradle.properties` (old style) and
+`gradle/libs.versions.toml` (version catalog, new style). Both styles may occur
+in one run. Decide per repo which one it uses.
+
+- Own coordinates of a repo: the artifact `group` (in `build.gradle` or
+  `gradle.properties`) and its name (`rootProject.name` in `settings.gradle`,
+  or the project name). Collect them for all chosen repos first.
+- Dependencies: in a catalog repo, resolve the catalog alias (for example
+  `libs.kiss.lib`) to its `group:name` through `[libraries]` in
+  `gradle/libs.versions.toml`. In an old style repo, take `group:name` from the
+  dependency line and look up property placeholders in `gradle.properties`.
+- Match each `group:name` against the own coordinates of the other repos. A
+  match is a consumes entry on that System-Part (a library provides `file`).
+- A dependency that matches no own repo is listed in the draft as a possible
+  third-party System-Part. Mark it as a guess. You must never invent one and
+  never add one without the user's confirmation.
+- Versions are read only to identify things and are not stored in the model.
+- A repo with several Gradle sub-projects (`include` in `settings.gradle`) is
+  one System-Part. List the sub-projects in the draft so the user can decide.
 
 ## Enter mode
 

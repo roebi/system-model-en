@@ -4,9 +4,10 @@
 system-model-en
 
 ## Status
-Delivery 4 (handover/v4) = product version 1.0.1 (tag v1.0.1). Code review and
-security review done, all findings fixed, see CHANGELOG.md. All gates are green:
-scaffold check with ShellCheck, ruff, bandit, 112 pytest tests. The skill passes
+Delivery 5 (handover/v5) = product version 1.0.2 (tag v1.0.2). 1.0.1 was the
+code and security review (all findings fixed), 1.0.2 adds Gradle discovery for
+both styles (gradle.properties and libs.versions.toml), see CHANGELOG.md. All gates are green:
+scaffold check with ShellCheck, ruff, bandit, pytest tests. The skill passes
 the agentskills.io reference validator (skills-ref).
 
 ## Known issues

@@ -3,7 +3,7 @@
 An agent skill that creates and maintains a system model for a whole system
 of own applications, libraries, services and third-party products.
 
-Status: product version 1.0.1. The skill, the core module with its CLI helper,
+Status: product version 1.0.2. The skill, the core module with its CLI helper,
 the model schema and the KISS test case are in place. Version 2 (a container
 service with OpenAPI, GUI and MCP) is deferred, see `docs/requirements.md`.
 

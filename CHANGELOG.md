@@ -3,6 +3,15 @@
 All notable changes per product version. Deliveries are tracked separately by
 the git tags `handover/vN`.
 
+## [1.0.2] - 2026-12-06
+
+### Added
+- Discover mode reads Gradle repos of both styles: `gradle.properties` (old) and
+  `gradle/libs.versions.toml` (version catalog, new), with `build.gradle`,
+  `settings.gradle` and the `.kts` variants. Catalog aliases are resolved, own
+  coordinates are matched against other repos, unmatched dependencies are shown
+  as possible third-party System-Parts (R-INPUT-005).
+
 ## [1.0.1] - 2026-12-06
 
 Code review and security review of 1.0.0. All findings fixed.
