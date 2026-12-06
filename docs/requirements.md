@@ -1,6 +1,6 @@
 # system-model-en - Requirements baseline
 
-Status: approved (questions Q20 to Q23, extended by Q27 and Q29). Language: English.
+Status: approved (questions Q20 to Q23, extended by Q27, Q29 and Q30). Language: English.
 Terms follow the naming rule R-NAME-001.
 
 ## Purpose
@@ -52,6 +52,7 @@ R-MODEL-005 is retired (merged into R-MODEL-001). Ids are not reused.
 - R-INPUT-002: The skill can build or extend the model by entering System-Parts one by one.
 - R-INPUT-003: The modes run in sequence: first the agent draft from the git repos, then the user's additions and corrections, typically third-party System-Parts.
 - R-INPUT-004: In Discover mode the skill reads the System-Part repos from sibling directories of the Model-Repo (e.g. `../app-x`). It asks for the parent directory. Cloning is not part of the skill.
+- R-INPUT-005: In Discover mode the skill reads the Gradle files of each repo: `build.gradle` and `settings.gradle` (also the `.kts` variants), `gradle.properties` (old style) and `gradle/libs.versions.toml` (version catalog, new style). It resolves catalog aliases to their `group:name`. Both styles may occur in one run. The own coordinates of a repo (group and name of its artifact) are matched against the dependencies of the other repos to find consumes entries. A dependency that matches no own repo is shown in the draft as a possible third-party System-Part and is never invented. Versions are read only to identify things and are not stored. A repo with several Gradle sub-projects is one System-Part, and the draft lists the sub-projects for the user to decide.
 
 ### Impact
 

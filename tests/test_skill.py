@@ -82,6 +82,39 @@ def test_r_input_004_discover_reads_sibling_directories_and_asks_for_the_parent(
     assert "Cloning is not part of this skill" in section
 
 
+def discover_section(skill_text):
+    section = skill_text.split("## Discover mode", 1)[1].split("\n## ", 1)[0]
+    return " ".join(section.split())
+
+
+@pytest.mark.parametrize(
+    "name",
+    ["build.gradle", "settings.gradle", ".kts", "gradle.properties", "gradle/libs.versions.toml"],
+)
+def test_r_input_005_discover_reads_the_gradle_files(skill_text, name):
+    assert name in discover_section(skill_text)
+
+
+def test_r_input_005_catalog_aliases_are_resolved_and_both_styles_are_handled(skill_text):
+    section = discover_section(skill_text)
+    assert "resolve the catalog alias" in section
+    assert "Both styles may occur in one run" in section
+
+
+def test_r_input_005_own_coordinates_are_matched_against_other_repos(skill_text):
+    section = discover_section(skill_text)
+    assert "own coordinates" in section
+    assert "group" in section and "rootProject.name" in section
+    assert "matches no own repo" in section and "possible third-party" in section
+    assert "never invent" in section
+
+
+def test_r_input_005_versions_are_not_stored_and_sub_projects_are_listed(skill_text):
+    section = discover_section(skill_text)
+    assert "Versions are read only to identify things and are not stored" in section
+    assert "one System-Part" in section and "sub-projects" in section
+
+
 def test_r_rel_001_changelog_has_the_first_release():
     changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
     assert re.search(r"^## \[1\.0\.0\]", changelog, re.MULTILINE)
