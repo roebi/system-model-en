@@ -4,7 +4,8 @@
 system-model-en
 
 ## Status
-Delivery 2 (handover/v2) = product version 1.0.0 (tag v1.0.0). Skill, core
+Delivery 3 (handover/v3) = product version 1.0.0 (tag v1.0.0), delivery 2 plus
+housekeeping (stale comment, .ruff_cache ignored). Skill, core
 module, CLI, schema, KISS test case and acceptance tests are done. All gates
 are green: scaffold check with ShellCheck, ruff, bandit, 72 pytest tests.
 The skill passes the agentskills.io reference validator (skills-ref).

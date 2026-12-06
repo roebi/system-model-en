@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Scaffold check for system-model-en, phase 1.
+# Scaffold check for system-model-en.
 # Verifies the files, executable bits, requirement ids, ASCII-safe text and ShellCheck.
 set -u
 
