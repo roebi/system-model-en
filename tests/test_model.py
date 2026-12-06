@@ -11,7 +11,7 @@ CORE_FILE = ROOT / "skills" / "system-model-en" / "scripts" / "system_model" / "
 
 
 def test_r_name_001_toml_uses_short_attribute_names(schema):
-    part_properties = schema["properties"]["system_part"]["items"]["properties"]
+    part_properties = schema["$defs"]["system_part"]["properties"]
     assert "type" in part_properties
     assert "origin" in part_properties
     assert "system_part_type" not in part_properties
@@ -173,3 +173,9 @@ def test_r_model_010_one_interface_per_kind(kiss, codes):
 def test_r_model_011_configuration_is_a_list_of_paths(kiss, codes):
     kiss["system_part"][0]["configuration"] = "config/kiss-lib.properties"
     assert "schema" in codes(kiss)
+
+
+def test_r_model_003_core_and_schema_agree_on_the_business_key_pattern(schema):
+    from system_model import core
+
+    assert schema["$defs"]["business_key"]["pattern"] == core.BUSINESS_KEY_PATTERN

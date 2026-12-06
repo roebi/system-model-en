@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "system-model-en model.toml",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "system", "main_repo"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "system": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_-]*$" },
+    "main_repo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "production", "candidate"],
+      "properties": {
+        "url": { "type": "string", "minLength": 1 },
+        "production": { "type": "string", "minLength": 1 },
+        "candidate": { "type": "string", "minLength": 1 }
+      }
+    },
+    "system_part": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/system_part" }
+    }
+  },
+  "$defs": {
+    "business_key": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9._-]*$" },
+    "interface_kind": { "enum": ["openapi", "mcp", "gui", "file"] },
+    "system_part": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "type", "origin"],
+      "properties": {
+        "name": { "$ref": "#/$defs/business_key" },
+        "type": { "enum": ["library", "application", "service"] },
+        "origin": { "enum": ["own", "third-party"] },
+        "repo": { "type": "string", "minLength": 1 },
+        "update_bot": { "type": "string", "minLength": 1 },
+        "provides": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/interface_kind" }
+        },
+        "consumes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["part", "kind"],
+            "properties": {
+              "part": { "$ref": "#/$defs/business_key" },
+              "kind": { "$ref": "#/$defs/interface_kind" }
+            }
+          }
+        },
+        "configuration": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}
