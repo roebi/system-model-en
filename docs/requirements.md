@@ -1,6 +1,6 @@
 # system-model-en - Requirements baseline
 
-Status: approved (questions Q20 to Q23, extended by Q27, Q29 and Q30). Language: English.
+Status: approved (questions Q20 to Q23, extended by Q27, Q29, Q30 and Q31). Language: English.
 Terms follow the naming rule R-NAME-001.
 
 ## Purpose
@@ -87,6 +87,15 @@ R-MODEL-005 is retired (merged into R-MODEL-001). Ids are not reused.
 
 - R-SKILL-001: The skill folder `skills/system-model-en/` is self-contained: `SKILL.md` plus `scripts/` with the CLI, the core and the schema. It follows the agentskills.io specification. The CLI runs with `uv run --with jsonschema python scripts/system_model_cli.py ...`.
 - R-REL-001: The repo has a `CHANGELOG.md`. The product release tag is `v1.0.0` and the delivery tag is `handover/v2`.
+
+### License
+
+- R-LIC-001: Code is MIT: `scripts/`, `tests/`, the Podman files and the shell scripts.
+- R-LIC-002: Skill content is CC BY-NC-SA 4.0: `SKILL.md` and any docs inside the skill folder.
+- R-LIC-003: The root `LICENSE` holds the MIT text with `Copyright (c) 2026 roebi`.
+- R-LIC-004: `skills/system-model-en/LICENSE.txt` holds both notices: CC BY-NC-SA 4.0 for `SKILL.md` (name and link https://creativecommons.org/licenses/by-nc-sa/4.0/) and the MIT text for `scripts/`. It travels with the skill folder.
+- R-LIC-005: The `SKILL.md` frontmatter says `license: CC BY-NC-SA 4.0 for SKILL.md, MIT for scripts/ (see LICENSE.txt)`.
+- R-LIC-006: The README has a License section with the line "Skills: CC BY-NC-SA 4.0 | Code: MIT".
 
 ### Non-goals
 

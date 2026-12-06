@@ -76,6 +76,7 @@ sources=(
   "${core_dir}/repos.py" "${core_dir}/cli.py" "${core_dir}/model.schema.json"
   tests/conftest.py tests/test_safety.py tests/test_model.py tests/test_impact.py tests/test_cli.py tests/test_skill.py
   tests/fixtures/kiss-model/model.toml pytest.ini ruff.toml CHANGELOG.md
+  LICENSE "${skill_dir}/LICENSE.txt" tests/test_license.py
 )
 texts=(README.md Dockerfile .gitignore Handover-State.md docs/requirements.md "${scripts[@]}" "${sources[@]}")
 requirement_ids=(
@@ -89,6 +90,7 @@ requirement_ids=(
   R-IMPACT-005 R-IMPACT-006 R-IMPACT-007
   R-CLI-001 R-CLI-002 R-CLI-003 R-CLI-004 R-CLI-005
   R-CLI-006 R-SAFE-001 R-SAFE-002 R-SAFE-003 R-SAFE-004 R-SAFE-005
+  R-LIC-001 R-LIC-002 R-LIC-003 R-LIC-004 R-LIC-005 R-LIC-006
   R-SKILL-001 R-REL-001
   N-001 R-NEXT-001
 )
