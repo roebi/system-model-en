@@ -1,4 +1,5 @@
 """Thin command line adapter over the core. Prints JSON, takes no prompts."""
+
 import argparse
 import json
 from pathlib import Path

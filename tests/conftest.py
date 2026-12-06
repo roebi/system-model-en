@@ -1,4 +1,5 @@
 """Shared fixtures for the system-model-en tests."""
+
 import json
 import tomllib
 from pathlib import Path

@@ -1,4 +1,5 @@
 """Acceptance tests for the impact calculator (R-IMPACT)."""
+
 import pytest
 
 

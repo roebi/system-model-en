@@ -1,4 +1,5 @@
 """Entry point of the system-model-en command line helper."""
+
 import sys
 from pathlib import Path
 

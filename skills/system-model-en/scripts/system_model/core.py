@@ -1,4 +1,5 @@
 """Pure core of system-model-en: no file, process or interface access."""
+
 import copy
 import re
 
@@ -30,9 +31,7 @@ def _parts(data):
 def system_name_from_dir(dirname):
     match = re.fullmatch(MODEL_DIR_PATTERN, dirname)
     if not match:
-        raise ModelError(
-            f"directory name '{dirname}' does not follow the template <systemname>-model"
-        )
+        raise ModelError(f"directory name '{dirname}' does not follow the template <systemname>-model")
     return match.group(1)
 
 
@@ -48,8 +47,7 @@ def new_model(system, main_repo_url, production=DEFAULT_PRODUCTION, candidate=DE
 def _schema_errors(data, schema):
     found = Draft202012Validator(schema).iter_errors(data)
     errors = [
-        _error("schema", error.message, "/".join(str(p) for p in error.absolute_path))
-        for error in found
+        _error("schema", error.message, "/".join(str(p) for p in error.absolute_path)) for error in found
     ]
     return sorted(errors, key=lambda e: (e["where"], e["message"]))
 
@@ -88,7 +86,10 @@ def _unresolved_errors(data):
     for p in _parts(data):
         for entry in p.get("consumes", []):
             if entry["kind"] not in provided.get(entry["part"], set()):
-                message = f"'{p['name']}' consumes '{entry['kind']}' from '{entry['part']}', which does not provide it"
+                message = (
+                    f"'{p['name']}' consumes '{entry['kind']}' from '{entry['part']}', "
+                    "which does not provide it"
+                )
                 errors.append(_error("unresolved_consumes", message, p["name"]))
     return errors
 
@@ -111,10 +112,7 @@ def derive_dependencies(data):
             if entry["kind"] in provided.get(entry["part"], set()):
                 result[p["name"]]["depends_on"].add(entry["part"])
                 result[entry["part"]]["dependency_of"].add(p["name"])
-    return {
-        name: {key: sorted(values) for key, values in views.items()}
-        for name, views in result.items()
-    }
+    return {name: {key: sorted(values) for key, values in views.items()} for name, views in result.items()}
 
 
 def rename(data, old, new):
@@ -139,9 +137,7 @@ def rename(data, old, new):
 def add_part(data, new_part, schema):
     """Add a System-Part after checking the rules that concern the part itself."""
     result = copy.deepcopy(data)
-    result.setdefault("system_part", []).append(
-        {"provides": [], "consumes": [], **copy.deepcopy(new_part)}
-    )
+    result.setdefault("system_part", []).append({"provides": [], "consumes": [], **copy.deepcopy(new_part)})
     errors = _schema_errors(result, schema)
     if not errors:
         errors = _local_rule_errors(result)

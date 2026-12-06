@@ -1,4 +1,5 @@
 """Acceptance tests for the skill folder and the release files (R-SKILL, R-INPUT, R-REL)."""
+
 import re
 import subprocess
 import sys
@@ -28,9 +29,7 @@ def test_r_skill_001_skill_folder_is_self_contained():
 def test_r_skill_001_frontmatter_follows_the_specification(skill_text):
     match = re.match(r"---\n(.*?)\n---\n", skill_text, re.DOTALL)
     assert match, "frontmatter missing"
-    fields = dict(
-        line.split(": ", 1) for line in match.group(1).splitlines() if ": " in line
-    )
+    fields = dict(line.split(": ", 1) for line in match.group(1).splitlines() if ": " in line)
     assert fields["name"] == SKILL_DIR.name
     assert re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", fields["name"]) and len(fields["name"]) <= 64
     assert 0 < len(fields["description"]) <= 1024
@@ -39,7 +38,11 @@ def test_r_skill_001_frontmatter_follows_the_specification(skill_text):
 def test_r_skill_001_cli_runs_from_the_skill_folder(kiss_dir):
     result = subprocess.run(
         [sys.executable, str(CLI_SCRIPT), "system-name", "--dir", str(kiss_dir)],
-        stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=60, check=False,
+        stdin=subprocess.DEVNULL,
+        capture_output=True,
+        text=True,
+        timeout=60,
+        check=False,
     )
     assert result.returncode == 0 and '"system": "kiss"' in result.stdout
 

@@ -67,8 +67,17 @@ check_shellcheck() {
   fi
 }
 
-scripts=(podman_build.sh podman_run.sh entrypoint.sh tests/check_scaffold.sh)
-texts=(README.md Dockerfile .gitignore Handover-State.md docs/requirements.md "${scripts[@]}")
+scripts=(podman_build.sh podman_run.sh entrypoint.sh tests/check_scaffold.sh tests/run_tests.sh tests/run_gates.sh)
+skill_dir=skills/system-model-en
+core_dir=${skill_dir}/scripts/system_model
+sources=(
+  "${skill_dir}/SKILL.md" "${skill_dir}/scripts/system_model_cli.py"
+  "${core_dir}/__init__.py" "${core_dir}/core.py" "${core_dir}/tomlio.py" "${core_dir}/storage.py"
+  "${core_dir}/repos.py" "${core_dir}/cli.py" "${core_dir}/model.schema.json"
+  tests/conftest.py tests/test_model.py tests/test_impact.py tests/test_cli.py tests/test_skill.py
+  tests/fixtures/kiss-model/model.toml pytest.ini ruff.toml CHANGELOG.md
+)
+texts=(README.md Dockerfile .gitignore Handover-State.md docs/requirements.md "${scripts[@]}" "${sources[@]}")
 requirement_ids=(
   G-01 G-02 G-03 G-04
   R-NAME-001 R-REPO-001 R-ARCH-001

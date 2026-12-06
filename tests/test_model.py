@@ -1,7 +1,7 @@
 """Acceptance tests for the model requirements (R-MODEL, R-NAME, R-REPO, R-ARCH)."""
+
 import ast
 import copy
-from pathlib import Path
 
 import pytest
 

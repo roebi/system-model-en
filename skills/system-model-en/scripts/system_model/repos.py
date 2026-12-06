@@ -1,4 +1,5 @@
 """Finds the git repos in a parent directory (helper for Discover mode)."""
+
 import configparser
 from pathlib import Path
 

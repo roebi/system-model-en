@@ -1,4 +1,5 @@
 """Acceptance tests for the CLI (R-CLI, R-USE, R-INPUT-004)."""
+
 import subprocess
 import sys
 
@@ -27,9 +28,19 @@ def test_r_use_001_first_run_starts_in_an_empty_model_repo(run_cli, empty_model_
 def test_r_use_001_later_runs_extend_the_existing_model(run_cli, empty_model_repo):
     init(run_cli, empty_model_repo)
     code, _ = run_cli(
-        "add-part", "--dir", empty_model_repo, "--name", "kiss-lib", "--type", "library",
-        "--origin", "own", "--repo", "https://git.example.org/kiss/kiss-lib.git",
-        "--provides", "file",
+        "add-part",
+        "--dir",
+        empty_model_repo,
+        "--name",
+        "kiss-lib",
+        "--type",
+        "library",
+        "--origin",
+        "own",
+        "--repo",
+        "https://git.example.org/kiss/kiss-lib.git",
+        "--provides",
+        "file",
     )
     assert code == 0
     _, deps = run_cli("deps", "--dir", empty_model_repo)
@@ -52,7 +63,11 @@ def test_r_use_002_wrong_directory_name_is_reported_and_nothing_is_written(run_c
 def test_r_use_003_cli_takes_no_prompts(kiss_dir):
     result = subprocess.run(
         [sys.executable, str(CLI_SCRIPT), "validate", "--dir", str(kiss_dir)],
-        stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=60, check=False,
+        stdin=subprocess.DEVNULL,
+        capture_output=True,
+        text=True,
+        timeout=60,
+        check=False,
     )
     assert result.returncode == 0
     scripts = (ROOT / "skills" / "system-model-en" / "scripts").rglob("*.py")
@@ -95,14 +110,22 @@ def test_r_cli_002_written_file_reads_back_equal(run_cli, kiss_dir, kiss):
     assert data["system_part"][0]["name"] == "kiss-core"
 
 
-def test_r_cli_003_add_part_accepts_unresolved_consumes_and_validate_reports_it(
-    run_cli, empty_model_repo
-):
+def test_r_cli_003_add_part_accepts_unresolved_consumes_and_validate_reports_it(run_cli, empty_model_repo):
     init(run_cli, empty_model_repo)
     code, _ = run_cli(
-        "add-part", "--dir", empty_model_repo, "--name", "kiss-app-a", "--type", "application",
-        "--origin", "own", "--repo", "https://git.example.org/kiss/kiss-app-a.git",
-        "--consumes", "kiss-vendor:openapi",
+        "add-part",
+        "--dir",
+        empty_model_repo,
+        "--name",
+        "kiss-app-a",
+        "--type",
+        "application",
+        "--origin",
+        "own",
+        "--repo",
+        "https://git.example.org/kiss/kiss-app-a.git",
+        "--consumes",
+        "kiss-vendor:openapi",
     )
     assert code == 0
     code, out = run_cli("validate", "--dir", empty_model_repo)
@@ -126,7 +149,9 @@ def test_r_cli_004_init_uses_the_documented_defaults(run_cli, empty_model_repo):
     data = storage.read_model(empty_model_repo)
     assert data["system"] == "kiss"
     assert data["main_repo"] == {
-        "url": MAIN_REPO_URL, "production": "main", "candidate": "feature/candidate-*",
+        "url": MAIN_REPO_URL,
+        "production": "main",
+        "candidate": "feature/candidate-*",
     }
     assert data["system_part"] == []
 

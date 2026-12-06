@@ -1,4 +1,5 @@
 """Reading and deterministic writing of model.toml text."""
+
 import json
 import tomllib
 
