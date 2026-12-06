@@ -7,6 +7,7 @@ readonly IMAGE_TAG="${IMAGE_TAG:-dev}"
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 podman build \
+  --pull=newer \
   --tag "${IMAGE_NAME}:${IMAGE_TAG}" \
   --file "${repo_root}/Dockerfile" \
   "${repo_root}"
