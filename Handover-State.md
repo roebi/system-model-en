@@ -12,12 +12,13 @@ scaffold check with ShellCheck, ruff, bandit, pytest tests. The skill passes
 the agentskills.io reference validator (skills-ref).
 
 ## Known issues
-- podman_build.sh, podman_run.sh and the Dockerfile are checked with
-  ShellCheck and bash -n only. Podman was not available in the build sandbox,
-  so the image build and run have not been executed.
+- Podman verified locally on 2026-12-06 (Fedora): `./podman_build.sh` builds
+  the image localhost/system-model-en:dev (python:3.12-slim, uv 0.13.13) and
+  `./podman_run.sh tests/run_tests.sh` passes: 126 passed in 0.47s.
 - Semgrep not run: its rule registry (semgrep.dev) was blocked in the sandbox.
   Run `semgrep scan --config p/python skills/system-model-en/scripts` locally.
-- Trivy or Grype on the image is not done yet (needs the image build).
+- Trivy or Grype on the image is not done yet. The image now builds, so this
+  can be run locally: `trivy image localhost/system-model-en:dev`.
 - Residual risk: the uv command does not pin the `jsonschema` version. A
   lock file or an exact pin would remove this.
 - The skill was tested through the CLI and by content tests of SKILL.md. It has
@@ -37,7 +38,7 @@ the agentskills.io reference validator (skills-ref).
 - Optional CycloneDX export of the dependency graph
 
 ## Next steps
-- Run ./podman_build.sh and ./podman_run.sh tests/run_tests.sh locally and report
+- Run Trivy or Grype on localhost/system-model-en:dev
 - Run semgrep locally
 - Push to GitHub: git push origin main, then git push origin 'refs/tags/handover/*'
   and git push origin 'refs/tags/v*' (never --tags)
