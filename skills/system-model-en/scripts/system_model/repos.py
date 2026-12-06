@@ -4,11 +4,12 @@ import configparser
 from pathlib import Path
 
 ORIGIN_SECTION = 'remote "origin"'
+MAX_CONFIG_BYTES = 1_000_000
 
 
 def _origin_url(git_path):
     config_file = git_path / "config"
-    if not config_file.is_file():
+    if not config_file.is_file() or config_file.stat().st_size > MAX_CONFIG_BYTES:
         return None
     parser = configparser.ConfigParser(strict=False, interpolation=None)
     try:

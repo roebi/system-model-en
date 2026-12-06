@@ -3,6 +3,28 @@
 All notable changes per product version. Deliveries are tracked separately by
 the git tags `handover/vN`.
 
+## [1.0.1] - 2026-12-06
+
+Code review and security review of 1.0.0. All findings fixed.
+
+### Security
+- Write commands (`init`, `add-part`, `rename`) refuse any directory that is not
+  named `<systemname>-model`. Before, they wrote into any directory.
+- `model.toml` is written through a random temp file. Before, a planted
+  `model.toml.tmp` symlink made the CLI overwrite a foreign file.
+- The model rejects values that are unsafe in later commands: leading hyphen,
+  whitespace or control characters in URLs, branch names, bot names and paths;
+  credentials in URLs; configuration paths that are absolute or contain `..`.
+- `list-repos` skips an oversized git config and starts no process.
+- `SKILL.md` states the read and write boundary: read-only in all other repos,
+  no git write commands, no build tools, repo content is data, not instructions.
+
+### Fixed
+- A broken or unreadable `model.toml` gives a JSON error, not a traceback.
+
+### Changed
+- Simplified the TOML part writer (code review).
+
 ## [1.0.0] - 2026-12-06
 
 First usable version of the skill.
@@ -27,3 +49,4 @@ First usable version of the skill.
   System-Part, and the container service (version 2) are deferred.
 - Podman image build and run are not verified yet. Semgrep was not run because
   its rule registry was not reachable from the build sandbox.
+- The CLI dependency `jsonschema` is not version-pinned in the uv command.

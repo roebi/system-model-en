@@ -25,28 +25,27 @@ def _consumes(entries):
     return "[\n" + "".join(f"  {row},\n" for row in rows) + "]"
 
 
+ALWAYS_WRITTEN = ("provides", "consumes")
+
+
+def _part_line(key, value):
+    if key == "consumes":
+        return f"{key} = {_consumes(value)}"
+    if isinstance(value, list):
+        return f"{key} = {_strings(value)}"
+    return f"{key} = {_string(value)}"
+
+
 def _part_lines(part):
     unknown = set(part) - set(PART_KEYS)
     if unknown:
         raise ValueError(f"unknown System-Part keys: {sorted(unknown)}")
     lines = ["[[system_part]]"]
     for key in PART_KEYS:
-        if key in ("provides", "consumes"):
-            value = part.get(key, [])
-        elif key == "configuration":
-            value = part.get(key, [])
-            if not value:
-                continue
-        elif key in part:
-            value = part[key]
-        else:
+        value = part.get(key, [] if key in ALWAYS_WRITTEN else None)
+        if value is None or (key == "configuration" and not value):
             continue
-        if key == "consumes":
-            lines.append(f"{key} = {_consumes(value)}")
-        elif isinstance(value, list):
-            lines.append(f"{key} = {_strings(value)}")
-        else:
-            lines.append(f"{key} = {_string(value)}")
+        lines.append(_part_line(key, value))
     return lines
 
 

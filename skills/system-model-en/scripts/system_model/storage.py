@@ -2,9 +2,12 @@
 
 import json
 import os
+import tempfile
+import tomllib
 from pathlib import Path
 
 from system_model import tomlio
+from system_model.core import ModelError
 
 MODEL_FILE = "model.toml"
 SCHEMA_FILE = "model.schema.json"
@@ -20,13 +23,22 @@ def model_path(directory):
 
 
 def read_model(directory):
-    data = tomlio.loads(model_path(directory).read_text(encoding="utf-8"))
+    try:
+        data = tomlio.loads(model_path(directory).read_text(encoding="utf-8"))
+    except (tomllib.TOMLDecodeError, UnicodeDecodeError) as error:
+        raise ModelError(f"{MODEL_FILE} cannot be read: {error}") from error
     data.setdefault("system_part", [])
     return data
 
 
 def write_model(directory, data):
+    """Write through a random temp file and replace the target, never write through a link."""
     path = model_path(directory)
-    temporary = path.with_name(MODEL_FILE + ".tmp")
-    temporary.write_text(tomlio.dumps(data), encoding="utf-8")
-    os.replace(temporary, path)
+    handle, temporary = tempfile.mkstemp(dir=path.parent, prefix=".model-", suffix=".tmp")
+    try:
+        with os.fdopen(handle, "w", encoding="utf-8") as stream:
+            stream.write(tomlio.dumps(data))
+        os.replace(temporary, path)
+    except BaseException:
+        Path(temporary).unlink(missing_ok=True)
+        raise

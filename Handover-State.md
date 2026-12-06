@@ -4,11 +4,10 @@
 system-model-en
 
 ## Status
-Delivery 3 (handover/v3) = product version 1.0.0 (tag v1.0.0), delivery 2 plus
-housekeeping (stale comment, .ruff_cache ignored). Skill, core
-module, CLI, schema, KISS test case and acceptance tests are done. All gates
-are green: scaffold check with ShellCheck, ruff, bandit, 72 pytest tests.
-The skill passes the agentskills.io reference validator (skills-ref).
+Delivery 4 (handover/v4) = product version 1.0.1 (tag v1.0.1). Code review and
+security review done, all findings fixed, see CHANGELOG.md. All gates are green:
+scaffold check with ShellCheck, ruff, bandit, 112 pytest tests. The skill passes
+the agentskills.io reference validator (skills-ref).
 
 ## Known issues
 - podman_build.sh, podman_run.sh and the Dockerfile are checked with
@@ -17,6 +16,8 @@ The skill passes the agentskills.io reference validator (skills-ref).
 - Semgrep not run: its rule registry (semgrep.dev) was blocked in the sandbox.
   Run `semgrep scan --config p/python skills/system-model-en/scripts` locally.
 - Trivy or Grype on the image is not done yet (needs the image build).
+- Residual risk: the uv command does not pin the `jsonschema` version. A
+  lock file or an exact pin would remove this.
 - The skill was tested through the CLI and by content tests of SKILL.md. It has
   not yet been used by a real agent session on a real system.
 

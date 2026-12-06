@@ -10,6 +10,8 @@ MODEL_DIR_PATTERN = r"^([A-Za-z][A-Za-z0-9_-]*)-model$"
 DEFAULT_PRODUCTION = "main"
 DEFAULT_CANDIDATE = "feature/candidate-*"
 LIBRARY = "library"
+URL_USERINFO = re.compile(r"^([A-Za-z][A-Za-z0-9+.-]*)://([^/?#]*)@")
+WEB_SCHEMES = ("http", "https", "ftp", "ftps")
 
 
 class ModelError(Exception):
@@ -61,9 +63,39 @@ def _duplicates(items):
     return duplicates
 
 
+def _has_credentials(url):
+    match = URL_USERINFO.match(url)
+    if not match:
+        return False
+    scheme, userinfo = match.group(1).lower(), match.group(2)
+    return scheme in WEB_SCHEMES or ":" in userinfo
+
+
+def _is_unsafe_path(path):
+    segments = re.split(r"[/\\]", path)
+    absolute = path.startswith(("/", "\\")) or re.match(r"^[A-Za-z]:", path)
+    return bool(absolute) or ".." in segments
+
+
+def _value_errors(data):
+    urls = [("main_repo", data["main_repo"]["url"])]
+    urls += [(p["name"], p["repo"]) for p in _parts(data) if "repo" in p]
+    errors = [
+        _error("credentials_in_url", f"the URL of '{where}' contains credentials", where)
+        for where, url in urls
+        if _has_credentials(url)
+    ]
+    for p in _parts(data):
+        for path in p.get("configuration", []):
+            if _is_unsafe_path(path):
+                message = f"configuration path '{path}' of '{p['name']}' leaves the Main-Repo"
+                errors.append(_error("unsafe_path", message, p["name"]))
+    return errors
+
+
 def _local_rule_errors(data):
     parts = _parts(data)
-    errors = []
+    errors = _value_errors(data)
     for name in _duplicates(p["name"] for p in parts):
         errors.append(_error("duplicate_name", f"business key '{name}' is used twice", name))
     own = [p for p in parts if p["origin"] == "own"]

@@ -3,59 +3,141 @@
   "title": "system-model-en model.toml",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "system", "main_repo"],
+  "required": [
+    "schema_version",
+    "system",
+    "main_repo"
+  ],
   "properties": {
-    "schema_version": { "const": 1 },
-    "system": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_-]*$" },
+    "schema_version": {
+      "const": 1
+    },
+    "system": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+    },
     "main_repo": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["url", "production", "candidate"],
+      "required": [
+        "url",
+        "production",
+        "candidate"
+      ],
       "properties": {
-        "url": { "type": "string", "minLength": 1 },
-        "production": { "type": "string", "minLength": 1 },
-        "candidate": { "type": "string", "minLength": 1 }
+        "url": {
+          "$ref": "#/$defs/safe_value"
+        },
+        "production": {
+          "$ref": "#/$defs/branch_name"
+        },
+        "candidate": {
+          "$ref": "#/$defs/branch_name"
+        }
       }
     },
     "system_part": {
       "type": "array",
-      "items": { "$ref": "#/$defs/system_part" }
+      "items": {
+        "$ref": "#/$defs/system_part"
+      }
     }
   },
   "$defs": {
-    "business_key": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9._-]*$" },
-    "interface_kind": { "enum": ["openapi", "mcp", "gui", "file"] },
+    "business_key": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9._-]*$"
+    },
+    "interface_kind": {
+      "enum": [
+        "openapi",
+        "mcp",
+        "gui",
+        "file"
+      ]
+    },
     "system_part": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["name", "type", "origin"],
+      "required": [
+        "name",
+        "type",
+        "origin"
+      ],
       "properties": {
-        "name": { "$ref": "#/$defs/business_key" },
-        "type": { "enum": ["library", "application", "service"] },
-        "origin": { "enum": ["own", "third-party"] },
-        "repo": { "type": "string", "minLength": 1 },
-        "update_bot": { "type": "string", "minLength": 1 },
+        "name": {
+          "$ref": "#/$defs/business_key"
+        },
+        "type": {
+          "enum": [
+            "library",
+            "application",
+            "service"
+          ]
+        },
+        "origin": {
+          "enum": [
+            "own",
+            "third-party"
+          ]
+        },
+        "repo": {
+          "$ref": "#/$defs/safe_value"
+        },
+        "update_bot": {
+          "$ref": "#/$defs/bot_name"
+        },
         "provides": {
           "type": "array",
-          "items": { "$ref": "#/$defs/interface_kind" }
+          "items": {
+            "$ref": "#/$defs/interface_kind"
+          }
         },
         "consumes": {
           "type": "array",
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["part", "kind"],
+            "required": [
+              "part",
+              "kind"
+            ],
             "properties": {
-              "part": { "$ref": "#/$defs/business_key" },
-              "kind": { "$ref": "#/$defs/interface_kind" }
+              "part": {
+                "$ref": "#/$defs/business_key"
+              },
+              "kind": {
+                "$ref": "#/$defs/interface_kind"
+              }
             }
           }
         },
         "configuration": {
           "type": "array",
-          "items": { "type": "string", "minLength": 1 }
+          "items": {
+            "$ref": "#/$defs/path_value"
+          }
         }
       }
+    },
+    "safe_value": {
+      "description": "No leading hyphen, no whitespace, no control characters.",
+      "type": "string",
+      "pattern": "^[^\\s\\-\\u0000-\\u001f][^\\s\\u0000-\\u001f]*$"
+    },
+    "branch_name": {
+      "description": "Git ref characters only. A candidate pattern may contain *.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._/*+-]*$"
+    },
+    "bot_name": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"
+    },
+    "path_value": {
+      "description": "No leading hyphen, no control characters. Spaces are allowed.",
+      "type": "string",
+      "pattern": "^[^\\-\\u0000-\\u001f][^\\u0000-\\u001f]*$"
     }
   }
 }

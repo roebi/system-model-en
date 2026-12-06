@@ -11,6 +11,13 @@ def _directory(args):
     return Path(args.dir).resolve()
 
 
+def _model_repo(args):
+    """The directory for a write command. Only a <systemname>-model directory is accepted."""
+    directory = _directory(args)
+    core.system_name_from_dir(directory.name)
+    return directory
+
+
 def _load(args):
     return storage.read_model(_directory(args))
 
@@ -20,11 +27,14 @@ def _system_name(args):
 
 
 def _init(args):
-    directory = _directory(args)
+    directory = _model_repo(args)
     system = core.system_name_from_dir(directory.name)
     if storage.model_path(directory).exists():
         raise core.ModelError(f"{storage.MODEL_FILE} already exists and is not overwritten")
     model = core.new_model(system, args.main_repo, args.production, args.candidate)
+    errors = core.validate(model, storage.load_schema())
+    if errors:
+        raise core.ModelError("the model is not valid", errors)
     storage.write_model(directory, model)
     return {"created": storage.MODEL_FILE, "system": system}
 
@@ -50,8 +60,9 @@ def _add_part(args):
     new_part["consumes"] = [_parse_consumes(text) for text in args.consumes]
     if args.configuration:
         new_part["configuration"] = list(args.configuration)
-    updated = core.add_part(_load(args), new_part, storage.load_schema())
-    storage.write_model(_directory(args), updated)
+    directory = _model_repo(args)
+    updated = core.add_part(storage.read_model(directory), new_part, storage.load_schema())
+    storage.write_model(directory, updated)
     return {"added": args.name}
 
 
@@ -67,8 +78,9 @@ def _deps(args):
 
 
 def _rename(args):
-    updated = core.rename(_load(args), args.old, args.new)
-    storage.write_model(_directory(args), updated)
+    directory = _model_repo(args)
+    updated = core.rename(storage.read_model(directory), args.old, args.new)
+    storage.write_model(directory, updated)
     return {"renamed": {"from": args.old, "to": args.new}}
 
 

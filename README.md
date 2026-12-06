@@ -3,7 +3,7 @@
 An agent skill that creates and maintains a system model for a whole system
 of own applications, libraries, services and third-party products.
 
-Status: product version 1.0.0. The skill, the core module with its CLI helper,
+Status: product version 1.0.1. The skill, the core module with its CLI helper,
 the model schema and the KISS test case are in place. Version 2 (a container
 service with OpenAPI, GUI and MCP) is deferred, see `docs/requirements.md`.
 
@@ -17,6 +17,14 @@ service with OpenAPI, GUI and MCP) is deferred, see `docs/requirements.md`.
    third-party System-Parts.
 4. The skill writes the model as one file, `model.toml`, validates it with the
    deterministic helper CLI, shows the result and commits.
+
+## Read and write boundary
+
+The skill and the CLI write only inside the Model-Repo (`model.toml` and its git
+commit). In all other repos they only read. The write commands refuse any
+directory that is not named `<systemname>-model`, never write through a symlink,
+and reject unsafe values such as credentials in URLs. See the R-SAFE group in
+`docs/requirements.md`.
 
 ## Layout
 
