@@ -3,7 +3,7 @@
 An agent skill that creates and maintains a system model for a whole system
 of own applications, libraries, services and third-party products.
 
-Status: product version 1.0.2. The skill, the core module with its CLI helper,
+Status: product version 1.0.3. The skill, the core module with its CLI helper,
 the model schema and the KISS test case are in place. Version 2 (a container
 service with OpenAPI, GUI and MCP) is deferred, see `docs/requirements.md`.
 
@@ -66,3 +66,12 @@ Podman is the default way to run everything.
 
 `run_gates.sh` runs the scaffold check (including ShellCheck), ruff lint and
 format, bandit and the pytest suite.
+
+## License
+
+Skills: CC BY-NC-SA 4.0 | Code: MIT
+
+The code is under the MIT license, see `LICENSE`. The skill text
+(`skills/system-model-en/SKILL.md`) is under CC BY-NC-SA 4.0. The skill folder
+carries both notices in `skills/system-model-en/LICENSE.txt`, so it stays
+correct when you copy the folder alone.

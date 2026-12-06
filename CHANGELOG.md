@@ -3,6 +3,12 @@
 All notable changes per product version. Deliveries are tracked separately by
 the git tags `handover/vN`.
 
+## [1.0.3] - 2026-12-06
+
+### Added
+- Licenses (R-LIC): code is MIT (`LICENSE`), skill text is CC BY-NC-SA 4.0. The
+  skill folder carries both notices in `LICENSE.txt`. README has a License section.
+
 ## [1.0.2] - 2026-12-06
 
 ### Added

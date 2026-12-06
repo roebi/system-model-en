@@ -1,6 +1,6 @@
 ---
 name: system-model-en
-license: CC BY-NC-SA 4.0
+license: CC BY-NC-SA 4.0 for SKILL.md, MIT for scripts/ (see LICENSE.txt)
 compatibility: Requires uv and Python 3.11 or newer. Run it in an agent session whose working directory is the Model-Repo named <systemname>-model.
 description: Creates and maintains a system model (one model.toml) of all System-Parts of a system - own applications, libraries, services and third-party products - with what each provides and consumes, derived dependencies, rename and an impact calculator for candidate versions. Use when the user wants to model a system, add or rename a System-Part, list dependencies, or find which combinations of new versions to test. Trigger phrases - system model, model repo, System-Part, impact of a new version, maintain the whole system.
 ---

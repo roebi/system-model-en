@@ -4,9 +4,10 @@
 system-model-en
 
 ## Status
-Delivery 5 (handover/v5) = product version 1.0.2 (tag v1.0.2). 1.0.1 was the
-code and security review (all findings fixed), 1.0.2 adds Gradle discovery for
-both styles (gradle.properties and libs.versions.toml), see CHANGELOG.md. All gates are green:
+Delivery 6 (handover/v6) = product version 1.0.3 (tag v1.0.3). 1.0.1 was the
+code and security review (all findings fixed), 1.0.2 added Gradle discovery for
+both styles, 1.0.3 adds the licenses (code MIT, skill text CC BY-NC-SA 4.0),
+see CHANGELOG.md. All gates are green:
 scaffold check with ShellCheck, ruff, bandit, pytest tests. The skill passes
 the agentskills.io reference validator (skills-ref).
 
